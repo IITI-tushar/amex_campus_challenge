@@ -47,3 +47,5 @@ Screenshot from*.png
 .env.local
 *.pem
 *.key
+
+.data_cleaned.csv
