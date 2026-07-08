@@ -1,0 +1,2 @@
+profitability_scores_v2.csv: Jaccard(v3,prev)=0.4180  overlap_of_prev_top20=0.5895 (both=58,954, either=141,048)
+profitability_scores_v1.csv: Jaccard(v3,prev)=0.3847  overlap_of_prev_top20=0.5557 (both=55,566, either=144,436)

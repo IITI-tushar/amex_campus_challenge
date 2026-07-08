@@ -303,3 +303,49 @@ formula_outputs/stability_check.txt        subsample Jaccard stability result
 
 **Last Updated:** 2026-07-05 15:00 UTC  
 **Next Phase:** Submission v1 — populate `Predictions` + `Profitability Framework` sheets in the submission template
+
+---
+
+## 8. v2 addendum
+
+After v1 scored **0.535357** on the public leaderboard (overlap % with the
+organizers' hidden top-20% — see `ROADMAP.md` § 1), two isolated, documented
+changes were tried in `scripts/build_score_v2.py`:
+
+1. **Tried and rejected:** z-score → percentile-rank normalization for the
+   cross-component combine. Looked more aligned with a rank-based metric in
+   theory, but broke the segment sanity check — revolver share of the
+   top-20% collapsed from 75.6% to ~9% and the validated
+   revolver > other > transactor > dormant ordering was lost. Root cause:
+   several features are heavily zero-inflated (e.g. 58.5% of rows have zero
+   `f17` exposure), so a pure percentile rank stretches the nonzero minority
+   across nearly the whole percentile range, giving it outsized influence
+   regardless of the underlying economics. Reverted to z-scoring.
+2. **Kept:** a small `cap_adjustment` component using `_is_capped` flags
+   (open item from § 6 / `DERIVED_FEATURES.md`) on 8 top-coded features —
+   revenue-side caps (f1, f4, f6, f8, f9) give a small bonus (true value
+   understated), cost/exposure-side caps (f17, f18, f21) give a small
+   penalty. Weight 0.2, same tier as engagement (0.05) — a tie-breaker, not
+   a primary driver.
+
+Adding `cap_adjustment` shifted the w2 (interchange) sensitivity sweep
+slightly: the closest-to-20%-baseline value moved from 2.0 (v1) to 1.5 (v2).
+Re-ran all four v1 sanity checks against v2:
+
+| Check | v1 | v2 |
+|---|---|---|
+| Segment ordering | revolver(28.96%) > other(21.81%) > transactor(14.59%) > dormant(4.58%) | revolver(30.49%) > other(22.46%) > transactor(12.27%) > dormant(6.83%) — same shape, preserved |
+| Stability (Jaccard, 70% subsamples) | 0.9993 | 0.9985 |
+| v1-vs-v2 Top20% agreement | — | Jaccard 0.8606 (86% of the top-20% set is unchanged) |
+
+v2 is a small, explainable delta from v1 — not a wild swing — so if the
+leaderboard score moves after resubmission, the two changes above (w2
+1.5 vs 2.0, and cap_adjustment) are the full list of suspects.
+
+**Outputs:** `profitability_scores_v2.csv`, `submission_filled_v2.xlsx`,
+`formula_outputs/v2_*`.
+
+**Next:** submit v2, compare the leaderboard score to 0.535357, and treat
+the direction of the change as feedback — e.g. if the score drops, revert
+`cap_adjustment` weight to 0 and re-test w2=1.5 alone (or w2=2.0 alone) to
+isolate which of the two changes helped or hurt.

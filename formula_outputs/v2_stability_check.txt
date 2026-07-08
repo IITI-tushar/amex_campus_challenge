@@ -1,0 +1,6 @@
+Subsample A: 350,000 rows, Subsample B: 350,000 rows
+Rows common to both subsamples: 244,636
+Top20% (of A) among common rows: 48,896
+Top20% (of B) among common rows: 48,949
+Overlap: 48,886, Union: 48,959
+Jaccard similarity of Top20% membership across subsamples: 0.9985

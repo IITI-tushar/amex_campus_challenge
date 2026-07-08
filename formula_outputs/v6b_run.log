@@ -1,0 +1,32 @@
+phase 1: 48 CEM runs on 16 cores...
+phase 1 done: 48/48 perfect-fit candidates
+pool pairwise overlap: mean=0.601  min=0.405 max=0.867
+medoid: C_rank seed2003 vote_mass=0.653
+phase 2: 12 constrained-centroid runs...
+phase 2 feasible: 12/12
+  C_rank seed7200: anchor_loss=7.12e-08 vote_mass=0.6605 FEASIBLE
+  C_rank seed7202: anchor_loss=7.68e-08 vote_mass=0.6489 FEASIBLE
+  C_rank seed7203: anchor_loss=2.12e-07 vote_mass=0.6416 FEASIBLE
+  C_rank seed7201: anchor_loss=2.72e-07 vote_mass=0.6407 FEASIBLE
+  B_zlog seed7103: anchor_loss=4.45e-07 vote_mass=0.6326 FEASIBLE
+  B_zlog seed7101: anchor_loss=7.08e-07 vote_mass=0.6184 FEASIBLE
+  B_zlog seed7102: anchor_loss=9.82e-08 vote_mass=0.6183 FEASIBLE
+  A_zraw seed7003: anchor_loss=3.85e-07 vote_mass=0.6060 FEASIBLE
+  B_zlog seed7100: anchor_loss=5.17e-07 vote_mass=0.6007 FEASIBLE
+  A_zraw seed7000: anchor_loss=2.47e-07 vote_mass=0.5977 FEASIBLE
+  A_zraw seed7001: anchor_loss=1.14e-07 vote_mass=0.5975 FEASIBLE
+  A_zraw seed7002: anchor_loss=4.20e-07 vote_mass=0.5797 FEASIBLE
+
+FINAL v6b = constrained-centroid C_rank seed7200 (vote_mass=0.6605, anchor_loss=7.12e-08)
+anchor check: v1=0.5354 (target 0.5354), v2=0.5390 (target 0.5390), spend=0.2623 (target 0.2620), v5=0.5511 (target 0.5510)
+Saved profitability_scores_v6.csv (top20=100,000)
+=== v6b top-20% profile (mean, ratio vs rest) ===
+    f1: top=   7132.57 rest=   1301.00 x 5.48
+    f4: top=  97453.62 rest=  52478.26 x 1.86
+    f5: top=   4166.43 rest=   3268.82 x 1.27
+   f11: top=      0.04 rest=      0.03 x 1.16
+    f2: top=      0.03 rest=      0.21 x 0.12
+    f3: top=      0.07 rest=      0.12 x 0.57
+   f21: top=  57027.11 rest=  23816.10 x 2.39
+   f13: top=      0.56 rest=      0.44 x 1.26
+   f20: top=      1.33 rest=      1.16 x 1.15

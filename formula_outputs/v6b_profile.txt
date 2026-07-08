@@ -1,0 +1,10 @@
+=== v6b top-20% profile (mean, ratio vs rest) ===
+    f1: top=   7132.57 rest=   1301.00 x 5.48
+    f4: top=  97453.62 rest=  52478.26 x 1.86
+    f5: top=   4166.43 rest=   3268.82 x 1.27
+   f11: top=      0.04 rest=      0.03 x 1.16
+    f2: top=      0.03 rest=      0.21 x 0.12
+    f3: top=      0.07 rest=      0.12 x 0.57
+   f21: top=  57027.11 rest=  23816.10 x 2.39
+   f13: top=      0.56 rest=      0.44 x 1.26
+   f20: top=      1.33 rest=      1.16 x 1.15
